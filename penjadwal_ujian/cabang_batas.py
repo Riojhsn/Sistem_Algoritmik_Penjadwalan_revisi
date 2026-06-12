@@ -106,7 +106,7 @@ class _CatatanSimpulPohon:
             id_induk=self.id_induk,
             level=self.level,
             id_mata_kuliah=self.id_mata_kuliah,
-            id_slot_waktu=self.id_slot_waktu,
+            id_slot_waktu=self.id_ruangan,
             id_ruangan=self.id_ruangan,
             id_pengawas=self.id_pengawas,
             status=self.status,
@@ -307,8 +307,8 @@ class PenjadwalCabangBatas:
                 id_simpul_pohon,
                 status="dipangkas",
                 keterangan=(
-                    "Batas bawah slot lebih besar dari solusi terbaik "
-                    f"({batas_bawah_slot} > {self.slot_terpakai_terbaik})."
+                    f"PROSES BOUNDING: Cost Lower Bound Slot ({batas_bawah_slot}) "
+                    f"sudah melebihi Cost Terbaik ({self.slot_terpakai_terbaik}). Cabang dipotong."
                 ),
                 jumlah_slot_terpakai=len(status.slot_terpakai),
                 kapasitas_sisa=status.kapasitas_sisa,
@@ -326,8 +326,9 @@ class PenjadwalCabangBatas:
                 id_simpul_pohon,
                 status="dipangkas",
                 keterangan=(
-                    "Jumlah slot sama dengan solusi terbaik, tetapi kapasitas sisa "
-                    "tidak lebih baik."
+                    f"PROSES BOUNDING: Cost Sisa Kursi ({status.kapasitas_sisa}) "
+                    f"lebih buruk dari Cost Terbaik ({self.kapasitas_sisa_terbaik}) "
+                    "pada jumlah slot yang sama. Cabang dipotong."
                 ),
                 jumlah_slot_terpakai=len(status.slot_terpakai),
                 kapasitas_sisa=status.kapasitas_sisa,

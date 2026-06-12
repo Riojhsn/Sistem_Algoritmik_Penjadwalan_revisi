@@ -8,7 +8,7 @@ from pathlib import Path
 from .cabang_batas import PenjadwalCabangBatas, validasi_jadwal
 from .model import HasilJadwal
 from .pemuat_data import DataPenjadwalan, muat_data
-from .pengekspor import tulis_jadwal_csv, tulis_pohon_cabang_batas_html
+from .pengekspor import tulis_jadwal_csv, _tulis_pohon_cabang_batas_html_daftar
 
 
 _NAMA_HARI = {
@@ -203,7 +203,7 @@ def jalankan_penjadwalan(
         jalur_laporan = tulis_jadwal_csv(data, hasil.penempatan, keluaran)
     if hasil.pohon_pencarian:
         jalur_pohon = keluaran.with_name(f"{keluaran.stem}_pohon.html")
-        tulis_pohon_cabang_batas_html(data, hasil, jalur_pohon)
+        _tulis_pohon_cabang_batas_html_daftar(data, hasil, jalur_pohon)
 
     # Semua informasi yang dibutuhkan tampilan dikembalikan dalam satu objek.
     return RingkasanPenjadwalan(

@@ -345,10 +345,14 @@ def _tulis_pohon_cabang_batas_html_daftar(
             kelas_status = _kelas_status_pohon(simpul.status)
             batas = "-" if simpul.batas_bawah_slot is None else str(simpul.batas_bawah_slot)
             teks_cari = _teks_cari_simpul_pohon(data, simpul)
+            
+            # Format ringkasan disesuaikan untuk menampilkan eksplisit kata Cost dan Bound.
             ringkasan = (
-                f"LB {batas} | slot {simpul.jumlah_slot_terpakai} | "
-                f"sisa {simpul.kapasitas_sisa} | ruang {simpul.pemakaian_ruangan}"
+                f"Cost: (Slot: {simpul.jumlah_slot_terpakai}, "
+                f"Sisa: {simpul.kapasitas_sisa}, Ruang: {simpul.pemakaian_ruangan}) | "
+                f"Bound: {batas}"
             )
+            
             terbuka = " open" if simpul.level <= 2 else ""
             item_html.append(
                 f"""
@@ -704,7 +708,7 @@ def _tulis_pohon_cabang_batas_html_daftar(
     </section>
     <section class="panel">
       <div class="toolbar">
-        <input id="pencarian" type="search" placeholder="Cari node, mata kuliah, slot, status, ruangan, pengawas" autocomplete="off">
+        <input id="pencarian" type="search" placeholder="Cari kata kunci: bounding, status, mata kuliah, node" autocomplete="off">
         <button type="button" id="buka-semua">Buka Semua</button>
         <button type="button" id="tutup-semua">Tutup Semua</button>
       </div>
